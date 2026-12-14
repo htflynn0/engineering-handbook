@@ -8,8 +8,8 @@ Concrete rules every repo follows. Where a rule can be checked automatically, CI
 | [CI/CD](ci-cd.md) | In force |
 | [Security](security.md) | In force, with open questions |
 | [Documentation](docs.md) | In force, with open questions |
-| [Python](python.md) | Draft |
-| [Testing](testing.md) | Draft |
+| [Python](python.md) | In force |
+| [Testing](testing.md) | In force |
 | [Observability](observability.md) | Draft |
 
 A standard changes through a pull request to this handbook. If the change is a

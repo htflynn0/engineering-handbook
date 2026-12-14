@@ -6,6 +6,10 @@ Newest first. Each pull request that changes a rule adds a line under **Unreleas
 
 ## Unreleased
 
+- **Python and Testing standards are in force** ([ADR-0003](docs/architecture/adr/0003-python-toolchain.md)):
+  Python latest stable minus one, Ruff (format and a curated lint rule set), mypy strict, `src/` layout, pytest with
+  coverage reported but no minimum, unit tests offline with integration tests marked, and code-style rules for
+  docstrings, type hints and errors.
 - **Repeatable multi-model review:** four reviewer agents and a `/handbook-review` skill; reports and a decisions log
   in `reviews/`, which every review reads so declined findings aren't raised again.
 - **Principles:** each principle now has a "why" and "in practice"; "Leave it better" (never defined) is replaced by
