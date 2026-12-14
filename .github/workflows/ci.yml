@@ -7,14 +7,16 @@ on:
 permissions:
   contents: read
 
+# Separate groups per event, so a manual run never cancels a PR's checks.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   markdownlint:
     name: Markdown lint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,20 +28,20 @@ jobs:
   links:
     name: Link check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          # Excluded: the Pages site and this repo's own Actions badges/links. Both 404
-          # until the deploy workflow has run on main, so checking them fails first PRs.
+          # Offline: checks links between files in this repo, so unrelated link rot elsewhere on
+          # the web never blocks a PR. External links are checked weekly (links-weekly.yml).
           # Remapped: links to this repo's own files (blob/tree on main) are checked against
           # this PR's checkout, so a PR can link to a file it adds - and a file it removes fails.
           args: >-
+            --offline
             --no-progress
-            --max-retries 3
-            --accept 200..=299,429
             --exclude ^https://htflynn0.github.io/engineering-handbook
             --exclude ^https://github.com/htflynn0/engineering-handbook/actions/
             --remap '^https://github.com/htflynn0/engineering-handbook/(blob|tree)/main/ file://${{ github.workspace }}/'
@@ -49,10 +51,12 @@ jobs:
   build:
     name: Build (strict)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # uv version comes from `required-version` in pyproject.toml.
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Build site
         run: uv run --locked mkdocs build --strict
@@ -62,6 +66,7 @@ jobs:
   guardrail-tests:
     name: Guardrail tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -69,3 +74,15 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Test the Claude Code git guard hook
         run: uv run --locked pytest
+
+  workflow-audit:
+    name: Workflow audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Audit GitHub Actions workflows with zizmor
+        run: uv run --locked zizmor --offline --persona auditor .github/workflows
