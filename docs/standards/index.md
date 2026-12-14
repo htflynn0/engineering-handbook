@@ -2,12 +2,15 @@
 
 Concrete rules every repo follows. Where a rule can be checked automatically, CI checks it.
 
-- [Python](python.md)
-- [Git & pull requests](git-and-prs.md)
-- [CI/CD](ci-cd.md)
-- [Security](security.md)
-- [Documentation](docs.md)
-- [Testing](testing.md)
+| Standard | Status |
+| --- | --- |
+| [Git & pull requests](git-and-prs.md) | In force |
+| [CI/CD](ci-cd.md) | In force |
+| [Security](security.md) | In force, with open questions |
+| [Documentation](docs.md) | In force, with open questions |
+| [Python](python.md) | Draft |
+| [Testing](testing.md) | Draft |
+| [Observability](observability.md) | Draft |
 
 A standard changes through a pull request to this handbook. If the change is a
 significant decision, record it as an [ADR](../architecture/adr/index.md) too. Changes are listed in the
