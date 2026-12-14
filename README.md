@@ -1,2 +1,56 @@
-# engineering-handbook
-My engineering handbook: principles, standards, architecture, playbooks. Docs-as-code with MkDocs Material.
+# Engineering Handbook
+
+[![CI](https://github.com/htflynn0/engineering-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/htflynn0/engineering-handbook/actions/workflows/ci.yml)
+[![Deploy](https://github.com/htflynn0/engineering-handbook/actions/workflows/deploy.yml/badge.svg)](https://github.com/htflynn0/engineering-handbook/actions/workflows/deploy.yml)
+
+How I build software: principles, standards, architecture conventions and
+playbooks that every repo I own follows. Read it at
+**<https://htflynn0.github.io/engineering-handbook/>**.
+
+## What's inside
+
+| Section | Contents |
+| --- | --- |
+| Principles | Core values and my AI-use policy |
+| Standards | Python, Git & PRs, CI/CD, security, documentation, testing |
+| Architecture | C4 diagram conventions, ADR template and ADR log |
+| Playbooks | Start a new repo, cut a release, handle a vulnerability alert |
+| Learning log | Dated notes on what I've learned |
+
+## Run it locally
+
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+```bash
+git clone https://github.com/htflynn0/engineering-handbook.git
+cd engineering-handbook
+uv run mkdocs serve          # live preview at http://127.0.0.1:8000
+uv run mkdocs build --strict # the same build CI runs
+```
+
+`uv run` creates the virtual environment from `uv.lock` on first use.
+
+## How it's checked and published
+
+- **Every pull request** runs markdown lint, a link check and `mkdocs build --strict` ([`ci.yml`](.github/workflows/ci.yml)).
+- **Every merge to `main`** builds the site and deploys it to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)).
+- All actions are pinned to commit SHAs and kept current by [Dependabot](.github/dependabot.yml).
+- `main` is protected by a ruleset: changes need a pull request and passing checks. Secret scanning and push protection are on.
+
+## How this was built
+
+This repo is built with [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview), an AI coding agent,
+under guardrails I set and enforce. The agent writes the changes and explains them; I review and approve every one.
+
+- **Rules for agents:** [`AGENTS.md`](AGENTS.md) - follow the handbook standards, use Conventional Commits,
+  never push to `main`, and land every change through a pull request I approve. [`CLAUDE.md`](CLAUDE.md) imports it.
+- **Enforced locally:** [`.claude/settings.json`](.claude/settings.json) denies destructive Git commands, and a
+  [hook](.claude/hooks/git_guard.py) blocks force-pushes, `git reset --hard`, `git clean -f`, branch deletion and
+  direct pushes to `main` - including variants that simple deny rules would miss.
+- **Enforced by GitHub:** the `main` ruleset requires a pull request and passing checks, whatever tool makes the change.
+
+See the [AI-use policy](docs/principles/ai-use-policy.md) for the full approach.
+
+## Licence
+
+[MIT](LICENSE)
