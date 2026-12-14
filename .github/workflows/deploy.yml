@@ -16,7 +16,10 @@ concurrency:
 jobs:
   build:
     name: Build site
+    # Only ever publish main - also blocks a manual run started from another branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,10 +36,12 @@ jobs:
   deploy:
     name: Deploy
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
-      pages: write
-      id-token: write
+      pages: write # publish the built site to GitHub Pages
+      id-token: write # OIDC token that proves to Pages this deploy came from this workflow
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
