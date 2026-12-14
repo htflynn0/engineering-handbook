@@ -100,6 +100,8 @@ Markdown style: underscores for emphasis (`_text_`), `-` for lists, a language o
   `CHANGELOG.md` under **Unreleased**.
 - Changes to the shared core above affect every repo: bump its version (`core vN`), note it in `CHANGELOG.md`, and call
   it out at the top of the pull request.
+- Multi-model reviews: the owner starts them with `/handbook-review`. A pull request that acts on a review finding
+  links it and fills in its PR in `reviews/decisions.md`.
 
 ### Exceptions
 

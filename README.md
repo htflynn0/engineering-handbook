@@ -62,7 +62,10 @@ under guardrails I set. The agent writes the changes and explains them; I review
   It's a tripwire for mistakes, not a security boundary.
 - **Reviewed by other models:** the handbook was reviewed by a panel of AI agents on different models (security,
   standards, AI-agent usability and first-time-reader views). That review found the first version of the hook could be
-  bypassed and that these docs overstated it; this section is the corrected version.
+  bypassed and that these docs overstated it; this section is the corrected version. The review is now repeatable:
+  four reviewer agents ([`.claude/agents/`](.claude/agents/)) run by a Claude Code skill (`/handbook-review`), with
+  dated reports and a log of what I accepted or declined in [`reviews/`](reviews/) - later reviews read that log,
+  so declined findings don't come back.
 
 See the [AI-use policy](docs/principles/ai-use-policy.md) for what each layer covers and the known gaps.
 
