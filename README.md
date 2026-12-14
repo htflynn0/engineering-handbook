@@ -45,8 +45,9 @@ under guardrails I set. The agent writes the changes and explains them; I review
 
 - **Rules for agents:** [`AGENTS.md`](AGENTS.md) - follow the handbook standards, use Conventional Commits,
   never commit or push to `main`, and land every change through a pull request. [`CLAUDE.md`](CLAUDE.md) imports it.
-- **Enforced by GitHub (hard limit):** the `main` ruleset requires a pull request with all checks passing, for everyone.
-  It requires no approvals, because GitHub won't let me approve my own pull requests - the control is that only I merge.
+- **Enforced by GitHub (hard limit):** agents work as a separate machine account, `htflynn0-bot`, with Write access
+  only - they can push branches and open pull requests, but can't approve, merge or change settings. Rulesets on `main`
+  require a pull request, all checks passing and my approval; my admin credentials never live where agents run.
 - **Caught locally (best effort):** a [Claude Code hook](.claude/hooks/git_guard.py) checks every shell command an agent
   runs and blocks force-pushes, pushes to `main`, discarding work, branch deletion, history rewrites, and merging or
   writing to GitHub through `gh`. It fails closed when unsure, and [138 tests](tests/test_git_guard.py) run in CI.

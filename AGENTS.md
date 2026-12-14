@@ -1,7 +1,8 @@
 # AGENTS.md
 
 Rules for AI coding agents working in this repo and every other repo owned by
-htflynn0. A human (htflynn0) reviews every change and is the only one who merges.
+htflynn0. Agents work on GitHub as `htflynn0-bot` (Write access only). A human (htflynn0)
+reviews and approves every change and is the only one who merges.
 
 ## Follow the handbook
 
