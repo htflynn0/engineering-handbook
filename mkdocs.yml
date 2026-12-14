@@ -31,6 +31,7 @@ theme:
 
 plugins:
   - search
+  - awesome-nav
 
 markdown_extensions:
   - admonition
@@ -55,29 +56,4 @@ validation:
     absolute_links: warn
     unrecognized_links: warn
 
-nav:
-  - Home: index.md
-  - Principles:
-      - principles/index.md
-      - AI-use policy: principles/ai-use-policy.md
-  - Standards:
-      - standards/index.md
-      - Python: standards/python.md
-      - Git & pull requests: standards/git-and-prs.md
-      - CI/CD: standards/ci-cd.md
-      - Security: standards/security.md
-      - Documentation: standards/docs.md
-      - Testing: standards/testing.md
-  - Architecture:
-      - architecture/index.md
-      - C4 conventions: architecture/c4-conventions.md
-      - Decision records:
-          - architecture/adr/index.md
-          - ADR template: architecture/adr/template.md
-          - "0001: Docs-as-code with MkDocs Material": architecture/adr/0001-use-docs-as-code.md
-  - Playbooks:
-      - playbooks/index.md
-      - Start a new repo: playbooks/new-repo.md
-      - Cut a release: playbooks/cut-a-release.md
-      - Handle a vulnerability alert: playbooks/vulnerability-alert.md
-  - Learning log: learning-log/index.md
+# Navigation lives in docs/.nav.yml (awesome-nav plugin) - see ADR-0002.

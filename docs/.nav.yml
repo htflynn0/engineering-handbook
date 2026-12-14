@@ -1,0 +1,31 @@
+# Site navigation (awesome-nav plugin, see ADR-0002).
+# New pages must be added here; numbered ADRs are picked up automatically.
+nav:
+  - Home: index.md
+  - Principles:
+      - principles/index.md
+      - AI-use policy: principles/ai-use-policy.md
+  - Standards:
+      - standards/index.md
+      - Python: standards/python.md
+      - Git & pull requests: standards/git-and-prs.md
+      - CI/CD: standards/ci-cd.md
+      - Security: standards/security.md
+      - Documentation: standards/docs.md
+      - Testing: standards/testing.md
+  - Architecture:
+      - architecture/index.md
+      - C4 conventions: architecture/c4-conventions.md
+      - Decision records:
+          - architecture/adr/index.md
+          - ADR template: architecture/adr/template.md
+          - glob: "architecture/adr/[0-9][0-9][0-9][0-9]-*.md"
+            sort:
+              type: natural
+              direction: asc
+  - Playbooks:
+      - playbooks/index.md
+      - Start a new repo: playbooks/new-repo.md
+      - Cut a release: playbooks/cut-a-release.md
+      - Handle a vulnerability alert: playbooks/vulnerability-alert.md
+  - Learning log: learning-log/index.md

@@ -2,7 +2,7 @@
 
 <!-- BEGIN SHARED CORE: copied unchanged from htflynn0/engineering-handbook. Propose changes there, not here. -->
 
-## Shared rules for AI agents (core v1)
+## Shared rules for AI agents (core v2)
 
 These rules apply to every repo owned by htflynn0. You work on GitHub as `htflynn0-bot` (Write access only).
 htflynn0 reviews and approves every change and is the only one who merges.
@@ -20,11 +20,13 @@ Read the Markdown source directly when you need detail:
 If you can't reach the handbook, follow the rules in this file and say so in the pull request.
 Where a standard is still marked TODO, follow the repo's existing conventions; if there are none, propose a choice and
 list it under **Decisions needing review** in the pull request. Don't decide silently.
+If a standard doesn't fit this repo, ask; an agreed exception is recorded under **Exceptions** in [This repo](#this-repo).
 
 ### Git
 
 - **Never commit or push to `main`.** Create a branch named `<type>/<short-description>` (e.g. `feat/add-search`) before your first commit.
-- **Commits and pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):** `feat`, `fix`, `docs`, `chore`, `ci`, `refactor`, `test`, `build`.
+- **Commits and pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):** `feat`, `fix`, `docs`, `chore`, `ci`, `refactor`, `test`, `build`, with a lowercase description.
+  Pull requests are squash-merged, so the **title** becomes the commit on `main` - make it a clear summary of the whole change.
 - **Never** force-push (any branch), run `git reset --hard` or `git clean -f`, discard uncommitted work, delete branches, or rewrite history.
   To update a branch, merge `main` into it - don't rebase pushed commits.
 - **Never** merge or approve a pull request, create tags or releases, or write to the GitHub API. Reading is fine.
@@ -92,6 +94,14 @@ Markdown style: underscores for emphasis (`_text_`), `-` for lists, a language o
 
 ### Conventions
 
-- A new page must also be added to `nav` in `mkdocs.yml`, or the strict build fails.
-- A new ADR: copy `docs/architecture/adr/template.md` to the next number, add it to the log in `docs/architecture/adr/index.md` and to `nav`.
-- Changes to the shared core above affect every repo: call them out at the top of the pull request.
+- A new page must also be added to `docs/.nav.yml`, or the strict build fails.
+- A new ADR: copy `docs/architecture/adr/template.md` to the next number with status Accepted, and add a row to the log in
+  `docs/architecture/adr/index.md`. The navigation picks it up automatically.
+- A pull request that changes a rule (principles, standards, playbooks, ADRs or the shared core) adds a line to
+  `CHANGELOG.md` under **Unreleased**.
+- Changes to the shared core above affect every repo: bump its version (`core vN`), note it in `CHANGELOG.md`, and call
+  it out at the top of the pull request.
+
+### Exceptions
+
+None.

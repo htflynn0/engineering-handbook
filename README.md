@@ -33,7 +33,9 @@ uv run pytest                # the guardrail hook tests
 
 ## How it's checked and published
 
-- **Every pull request** runs markdown lint, a link check, `mkdocs build --strict` and the guardrail tests ([`ci.yml`](.github/workflows/ci.yml)).
+- **Every pull request** runs markdown lint, a link check, `mkdocs build --strict` and the guardrail tests ([`ci.yml`](.github/workflows/ci.yml)),
+  and checks its title is a Conventional Commit ([`pr-title.yml`](.github/workflows/pr-title.yml)). Pull requests are squash-merged.
+- **Rule changes** are listed in the [changelog](CHANGELOG.md).
 - **Every merge to `main`** builds the site and deploys it to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)).
 - All actions are pinned to commit SHAs and kept current by [Dependabot](.github/dependabot.yml).
 - `main` is protected by a ruleset: changes need a pull request and passing checks. Secret scanning and push protection are on.
