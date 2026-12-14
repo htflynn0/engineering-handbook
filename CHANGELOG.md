@@ -1,0 +1,26 @@
+# Changelog
+
+Changes to the handbook's rules: principles, standards, playbooks, ADRs and the shared core of `AGENTS.md`.
+Other repos say which shared core they follow by its version (`core vN`).
+Newest first. Each pull request that changes a rule adds a line under **Unreleased**.
+
+## Unreleased
+
+- **Shared core v2.** Pull requests are squash-merged and their titles must be Conventional Commits (enforced by a
+  required **PR title** check). Exceptions to a standard are recorded under **Exceptions** in a repo's `AGENTS.md`.
+- **ADR process:** merging the pull request is the acceptance; statuses Accepted, Rejected, Deprecated, Superseded;
+  only the status line may change after merge; ADR scope (cross-repo here, single-repo in that repo).
+- **ADR-0002:** use awesome-nav for the site navigation; numbered ADRs appear in the navigation automatically.
+- **Standards:** an Exceptions process; the Git & PRs standard now defines squash-only merging and PR titles.
+- Added this changelog.
+
+## 2026-12-14
+
+- **Shared core v1** of `AGENTS.md`: portable rules for agents in every repo, a pull request template, and when to stop
+  and ask ([#4](https://github.com/htflynn0/engineering-handbook/pull/4)).
+- Agents work as a separate `htflynn0-bot` account; agent pull requests need the owner's approval
+  ([#3](https://github.com/htflynn0/engineering-handbook/pull/3)).
+- Hardened the Claude Code git guard (whole-command parsing, fails closed, 138 tests) and made the docs describe what's
+  actually enforced ([#2](https://github.com/htflynn0/engineering-handbook/pull/2)).
+- Initial handbook skeleton and ADR-0001: docs-as-code with MkDocs Material
+  ([#1](https://github.com/htflynn0/engineering-handbook/pull/1)).
