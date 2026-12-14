@@ -6,6 +6,12 @@ Newest first. Each pull request that changes a rule adds a line under **Unreleas
 
 ## Unreleased
 
+- **CI/CD standard:** pin tools (uv, `uv.lock`) as well as actions; Dependabot for both with a 3-day cooldown; job
+  timeouts; comment every write permission; zizmor workflow audit on every PR; PR checks never depend on external
+  sites (external links are checked weekly and reported in an issue); a list of standard checks and one local command.
+- **Security standard:** repo settings for SHA-pinned actions and a read-only default token; `SECURITY.md` with
+  private vulnerability reporting.
+- **Vulnerability playbook:** dismissed alerts get a `security-review` issue as their reminder.
 - **Shared core v2.** Pull requests are squash-merged and their titles must be Conventional Commits (enforced by a
   required **PR title** check). Exceptions to a standard are recorded under **Exceptions** in a repo's `AGENTS.md`.
 - **ADR process:** merging the pull request is the acceptance; statuses Accepted, Rejected, Deprecated, Superseded;
