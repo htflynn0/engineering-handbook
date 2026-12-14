@@ -1,0 +1,12 @@
+[project]
+name = "engineering-handbook"
+version = "0.1.0"
+description = "Docs-as-code engineering handbook built with MkDocs Material."
+requires-python = ">=3.12"
+dependencies = [
+    "mkdocs-material>=9.6",
+]
+
+[tool.uv]
+# This is a docs site, not an installable package.
+package = false

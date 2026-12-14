@@ -1,0 +1,83 @@
+site_name: Engineering Handbook
+site_description: How I build software - principles, standards, architecture and playbooks.
+site_author: htflynn0
+site_url: https://htflynn0.github.io/engineering-handbook/
+repo_url: https://github.com/htflynn0/engineering-handbook
+repo_name: htflynn0/engineering-handbook
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; htflynn0 - MIT licence
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - content.action.edit
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+# With `mkdocs build --strict`, every one of these warnings fails the build.
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+nav:
+  - Home: index.md
+  - Principles:
+      - principles/index.md
+      - AI-use policy: principles/ai-use-policy.md
+  - Standards:
+      - standards/index.md
+      - Python: standards/python.md
+      - Git & pull requests: standards/git-and-prs.md
+      - CI/CD: standards/ci-cd.md
+      - Security: standards/security.md
+      - Documentation: standards/docs.md
+      - Testing: standards/testing.md
+  - Architecture:
+      - architecture/index.md
+      - C4 conventions: architecture/c4-conventions.md
+      - Decision records:
+          - architecture/adr/index.md
+          - ADR template: architecture/adr/template.md
+          - "0001: Docs-as-code with MkDocs Material": architecture/adr/0001-use-docs-as-code.md
+  - Playbooks:
+      - playbooks/index.md
+      - Start a new repo: playbooks/new-repo.md
+      - Cut a release: playbooks/cut-a-release.md
+      - Handle a vulnerability alert: playbooks/vulnerability-alert.md
+  - Learning log: learning-log/index.md
