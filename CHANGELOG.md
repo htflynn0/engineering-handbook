@@ -6,6 +6,14 @@ Newest first. Each pull request that changes a rule adds a line under **Unreleas
 
 ## Unreleased
 
+- **Principles:** each principle now has a "why" and "in practice"; "Leave it better" (never defined) is replaced by
+  "Enforce it, then say exactly what's enforced".
+- **Standards:** Draft status shown per page with open questions instead of TODOs; new **Observability** draft;
+  adding a dependency is a significant decision (Security).
+- **Playbooks:** "when to use" and "last reviewed" on each; new **Recover from a bad change**; the new-repo checklist
+  links to the standards instead of restating them and includes the settings from Groups C and D.
+- **C4 conventions:** the example now follows the page's own rules (title, scope, key, one level); container diagrams
+  only when there's more than one deployable unit.
 - **CI/CD standard:** pin tools (uv, `uv.lock`) as well as actions; Dependabot for both with a 3-day cooldown; job
   timeouts; comment every write permission; zizmor workflow audit on every PR; PR checks never depend on external
   sites (external links are checked weekly and reported in an issue); a list of standard checks and one local command.
