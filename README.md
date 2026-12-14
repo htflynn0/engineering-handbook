@@ -35,9 +35,9 @@ scripts/check.sh             # every CI check, locally
 
 ## How it's checked and published
 
-- **Every pull request** runs markdown lint, an internal link check, `mkdocs build --strict`, the guardrail tests and
-  a [zizmor](https://docs.zizmor.sh/) audit of the workflows ([`ci.yml`](.github/workflows/ci.yml)), and checks its
-  title is a Conventional Commit ([`pr-title.yml`](.github/workflows/pr-title.yml)). Pull requests are squash-merged.
+- **Every pull request** runs markdown lint, an internal link check, `mkdocs build --strict`, Ruff and mypy on the
+  guardrail hook, the guardrail tests and a [zizmor](https://docs.zizmor.sh/) audit of the workflows
+  ([`ci.yml`](.github/workflows/ci.yml)), and checks its title is a Conventional Commit ([`pr-title.yml`](.github/workflows/pr-title.yml)). Pull requests are squash-merged.
 - **Every week** all external links are checked; breakage opens an issue rather than blocking merges ([`links-weekly.yml`](.github/workflows/links-weekly.yml)).
 - **Every merge to `main`** builds the site and deploys it to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)).
 - **Pinned and patched:** actions are pinned to commit SHAs, Python tools are locked in `uv.lock`, uv itself is pinned,
