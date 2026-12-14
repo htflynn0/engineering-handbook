@@ -35,3 +35,4 @@ To change a decision, write a new ADR that supersedes the old one.
 | --- | --- | --- | --- |
 | [0001](0001-use-docs-as-code.md) | Use docs-as-code (MkDocs Material) for the handbook | Accepted | 2026-12-14 |
 | [0002](0002-use-awesome-nav-for-navigation.md) | Use awesome-nav for the site navigation | Accepted | 2026-12-14 |
+| [0003](0003-python-toolchain.md) | Use Ruff, mypy strict and pytest on latest-minus-one Python | Accepted | 2026-12-14 |
