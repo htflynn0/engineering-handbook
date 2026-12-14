@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD041 -- a PR body has no top-level heading -->
 <!-- Title: a Conventional Commit line, e.g. "feat: add search". Delete any section that would be empty. -->
 <!-- If this changes .claude/, .github/workflows/, AGENTS.md or CLAUDE.md, say so here first. -->
 

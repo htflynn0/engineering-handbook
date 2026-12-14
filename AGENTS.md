@@ -84,9 +84,10 @@ Run before opening a pull request:
 ```bash
 uv run --locked mkdocs build --strict   # site builds; broken links, anchors and nav fail it
 uv run --locked pytest                  # git guard hook tests
+uvx --from nodejs-wheel npx --yes markdownlint-cli2@0.24.2 "**/*.md"   # same markdownlint as CI
 ```
 
-Markdown lint (markdownlint-cli2) and the link check (lychee) run only in CI for now.
+The link check (lychee) runs only in CI for now.
 Markdown style: underscores for emphasis (`_text_`), `-` for lists, a language on every code block.
 
 ### Conventions
