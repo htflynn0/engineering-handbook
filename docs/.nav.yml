@@ -13,10 +13,11 @@ nav:
       - Security: standards/security.md
       - Documentation: standards/docs.md
       - Testing: standards/testing.md
+      - Observability: standards/observability.md
   - Architecture:
       - architecture/index.md
       - C4 conventions: architecture/c4-conventions.md
-      - Decision records:
+      - Decision records (ADRs):
           - architecture/adr/index.md
           - ADR template: architecture/adr/template.md
           - glob: "architecture/adr/[0-9][0-9][0-9][0-9]-*.md"
@@ -28,4 +29,5 @@ nav:
       - Start a new repo: playbooks/new-repo.md
       - Cut a release: playbooks/cut-a-release.md
       - Handle a vulnerability alert: playbooks/vulnerability-alert.md
+      - Recover from a bad change: playbooks/recover-from-a-bad-change.md
   - Learning log: learning-log/index.md

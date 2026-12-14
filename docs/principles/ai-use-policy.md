@@ -1,6 +1,10 @@
 # AI-use policy
 
+**In one line: agents write, I approve and merge, and GitHub enforces it.**
+
 How I use AI coding agents (such as Claude Code) in my repos.
+
+_Last reviewed 2026-12-14 · next review by 2027-06-14._
 
 ## Principles
 
@@ -35,5 +39,3 @@ How I use AI coding agents (such as Claude Code) in my repos.
 | Propose dependency updates | Create tags or releases |
 | Read from the GitHub API | Write to the GitHub API, change repo settings, secrets or auth |
 | Propose changes to their own guardrails, with my explicit OK | Change their guardrails, workflows or `AGENTS.md` without asking |
-
-_TODO: review this policy every six months._

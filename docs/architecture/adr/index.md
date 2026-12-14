@@ -1,4 +1,4 @@
-# Architecture decision records
+# Decision records (ADRs)
 
 An ADR records one significant decision: the context, what was decided and the consequences.
 

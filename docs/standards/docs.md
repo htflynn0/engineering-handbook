@@ -27,4 +27,10 @@ A repo whose shared core is older than the handbook's should be updated in its n
 ## Style
 
 - Markdown is linted with markdownlint; links are checked in CI.
-- _TODO: tone, headings, when to use diagrams._
+- Underscores for emphasis (`_text_`), `-` for lists, a language on every code block.
+- Plain, direct language; say what's true now, and mark what isn't decided yet as a draft with open questions.
+
+## Open questions
+
+- Heading and page-structure conventions beyond the linter.
+- When a diagram is expected (see [C4 conventions](../architecture/c4-conventions.md)).
