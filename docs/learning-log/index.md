@@ -16,6 +16,10 @@ is best effort (the local hook).
 Lessons: test security controls against bypass attempts, not just the happy path; and describe controls by
 what actually enforces them, not what you intended.
 
+Follow-up the same day: a token on my own account couldn't stop an agent merging, because the merge API needs
+only the same permissions as opening a pull request. So agents now work as a separate machine account with Write
+access, a ruleset requires my approval for its pull requests, and my admin login no longer lives where agents run.
+
 ## 2026-12-14 - Docs-as-code handbook
 
 Set up this handbook with MkDocs Material, GitHub Pages and a strict CI build.

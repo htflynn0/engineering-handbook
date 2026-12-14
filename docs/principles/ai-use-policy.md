@@ -4,7 +4,7 @@ How I use AI coding agents (such as Claude Code) in my repos.
 
 ## Principles
 
-1. **I own the result.** An agent writes code and explains it. I review every change, and I'm the only one who merges.
+1. **I own the result.** An agent writes code and explains it. I review and approve every change it makes, and I'm the only one who merges.
 2. **Same bar as human work.** AI-written changes follow the same [standards](../standards/index.md), pass the same CI and go through the same [pull request process](../standards/git-and-prs.md).
 3. **Layered guardrails, honestly described.** GitHub enforces the hard limits; local checks catch mistakes early. See [Agent guardrails](#agent-guardrails) for exactly what each layer does - and doesn't - cover.
 4. **Transparency.** Repos built with AI help say so in their README.
@@ -14,15 +14,16 @@ How I use AI coding agents (such as Claude Code) in my repos.
 
 | Layer | What it enforces | Strength |
 | --- | --- | --- |
-| GitHub ruleset on `main` | Every change arrives through a pull request with all required checks passing. No force-push to `main`, no deleting it. Applies to everyone, including me. | **Hard** - enforced by GitHub |
+| Separate agent account (`htflynn0-bot`) | Agents sign in to GitHub as a machine account with **Write** access only. It can push branches and open pull requests; it can't approve its own pull requests, merge without my approval, or change settings, rulesets or secrets. My own credentials never live where agents run. | **Hard** - enforced by GitHub permissions |
+| GitHub rulesets on `main` | **Protect main:** every change arrives through a pull request with all required checks passing; no force-push, no deletion; nobody can bypass it. **Require approval:** one approval, dismissed if new commits are pushed, and the last pusher can't approve. I can bypass *only this approval rule*, only when merging my own pull requests (I can't approve my own) - never the checks. | **Hard** - enforced by GitHub |
 | Claude Code hook and permission rules (`.claude/`) | Blocks force-push, pushes to `main`, committing on `main`, discarding work (`reset --hard`, `clean -f`, `checkout -- .` ...), deleting branches, rewriting history, pushing tags, and merging, approving or writing to GitHub through `gh`. Asks before an agent edits its own guardrails, workflows or `AGENTS.md`. Fails closed when unsure. Covered by tests in CI. | **Best effort** - a tripwire for mistakes |
 | `AGENTS.md` | Conventions, workflow, when to stop and ask. | **Instructions only** |
 
 ### Known gaps
 
-- **The ruleset requires no approvals.** GitHub doesn't let me approve my own pull requests, so a required approval would block every merge. The control is that only I merge.
-- **Agents use my GitHub credentials.** A determined agent could find a command the hook doesn't recognise and use my access. The fix is giving agents their own token without merge or admin rights - tracked as a follow-up.
-- **The hook only sees shell commands** run through Claude Code's Bash and PowerShell tools in a repo that contains it.
+- **My own pull requests skip the approval rule**, because GitHub doesn't let me approve them. The required checks still apply.
+- **The agent account's sign-in covers every repo it's added to.** Add it only to repos where agents work, with Write access, and give each new repo the same two rulesets.
+- **The hook only sees shell commands** run through Claude Code's Bash and PowerShell tools in a repo that contains it. It's there to catch mistakes early; the account and rulesets are what actually stop them.
 
 ## What agents may and may not do
 

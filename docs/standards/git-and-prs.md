@@ -21,7 +21,7 @@ Common types: `feat`, `fix`, `docs`, `chore`, `ci`, `refactor`, `test`, `build`.
 - One logical change per pull request.
 - The description says **what** changed and **why**, and how it was tested.
 - All required checks pass before merge.
-- I review every pull request, including those written by AI agents, and I'm the only one who merges.
+- I review every pull request and I'm the only one who merges. Pull requests from AI agents (opened as `htflynn0-bot`) need my approval first; GitHub enforces this.
 - _TODO: merge strategy (squash vs. merge commit)._
 
 ## Never
