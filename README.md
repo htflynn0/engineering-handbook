@@ -3,19 +3,22 @@
 [![CI](https://github.com/htflynn0/engineering-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/htflynn0/engineering-handbook/actions/workflows/ci.yml)
 [![Deploy](https://github.com/htflynn0/engineering-handbook/actions/workflows/deploy.yml/badge.svg)](https://github.com/htflynn0/engineering-handbook/actions/workflows/deploy.yml)
 
-How I build software: principles, standards, architecture conventions and
-playbooks that every repo I own follows. Read it at
-**<https://htflynn0.github.io/engineering-handbook/>**.
+How I build software: principles, standards, decision records and playbooks for my repos - and the rules AI agents
+follow when they work in them. Read it at **<https://htflynn0.github.io/engineering-handbook/>**.
+
+**Status: early and growing.** The working rules are in place and enforced; pages marked Draft list their open
+questions. Start with the [AI-use policy](docs/principles/ai-use-policy.md) and the
+[Learning log](docs/learning-log/index.md).
 
 ## What's inside
 
 | Section | Contents |
 | --- | --- |
 | Principles | Core values and my AI-use policy |
-| Standards | Python, Git & PRs, CI/CD, security, documentation, testing |
-| Architecture | C4 diagram conventions, ADR template and ADR log |
-| Playbooks | Start a new repo, cut a release, handle a vulnerability alert |
-| Learning log | Dated notes on what I've learned |
+| Standards | Python, Git & PRs, CI/CD, security, documentation, testing, observability |
+| Architecture | C4 diagram conventions and decision records (ADRs) |
+| Playbooks | Start a new repo, cut a release, handle a vulnerability alert, recover from a bad change |
+| Learning log | Dated notes on what went wrong and what I changed |
 
 ## Run it locally
 
