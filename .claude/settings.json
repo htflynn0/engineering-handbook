@@ -17,16 +17,26 @@
       "Bash(git branch --delete:*)",
       "Bash(gh pr merge:*)",
       "Bash(gh repo delete:*)"
+    ],
+    "ask": [
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Edit(.github/workflows/**)",
+      "Write(.github/workflows/**)",
+      "Edit(AGENTS.md)",
+      "Write(AGENTS.md)",
+      "Edit(CLAUDE.md)",
+      "Write(CLAUDE.md)"
     ]
   },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/git_guard.py\""
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/git-guard.sh\""
           }
         ]
       }
