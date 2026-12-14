@@ -5,7 +5,8 @@ _TODO: replace most of this with "create from the template repo" once it exists.
 ## Checklist
 
 - [ ] Create the repo with a licence and README.
-- [ ] Add `AGENTS.md`, a `CLAUDE.md` that imports it, and the Claude Code guardrail settings.
+- [ ] Add `AGENTS.md` (copy the shared core from the handbook, then write the "This repo" section), a `CLAUDE.md` that imports it, and the Claude Code guardrail settings.
+- [ ] Add the pull request template (`.github/pull_request_template.md`).
 - [ ] Add CI: lint, test, build - actions pinned to commit SHAs.
 - [ ] Add Dependabot for GitHub Actions (and the language ecosystem).
 - [ ] Add a branch ruleset on `main` ("Protect main"): require a pull request and passing checks; block force-push and deletion; no bypass.
