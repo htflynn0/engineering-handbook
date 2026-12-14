@@ -1,6 +1,6 @@
 # ADR-NNNN: Title in the imperative
 
-- **Status:** Proposed | Accepted | Superseded by ADR-NNNN
+- **Status:** Accepted | Rejected | Deprecated | Superseded by ADR-NNNN
 - **Date:** YYYY-MM-DD
 - **Deciders:** htflynn0
 
