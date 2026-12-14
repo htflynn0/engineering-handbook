@@ -25,20 +25,23 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/).
 git clone https://github.com/htflynn0/engineering-handbook.git
 cd engineering-handbook
 uv run mkdocs serve          # live preview at http://127.0.0.1:8000
-uv run mkdocs build --strict # the same build CI runs
-uv run pytest                # the guardrail hook tests
+scripts/check.sh             # every CI check, locally
 ```
 
 `uv run` creates the virtual environment from `uv.lock` on first use.
 
 ## How it's checked and published
 
-- **Every pull request** runs markdown lint, a link check, `mkdocs build --strict` and the guardrail tests ([`ci.yml`](.github/workflows/ci.yml)),
-  and checks its title is a Conventional Commit ([`pr-title.yml`](.github/workflows/pr-title.yml)). Pull requests are squash-merged.
-- **Rule changes** are listed in the [changelog](CHANGELOG.md).
+- **Every pull request** runs markdown lint, an internal link check, `mkdocs build --strict`, the guardrail tests and
+  a [zizmor](https://docs.zizmor.sh/) audit of the workflows ([`ci.yml`](.github/workflows/ci.yml)), and checks its
+  title is a Conventional Commit ([`pr-title.yml`](.github/workflows/pr-title.yml)). Pull requests are squash-merged.
+- **Every week** all external links are checked; breakage opens an issue rather than blocking merges ([`links-weekly.yml`](.github/workflows/links-weekly.yml)).
 - **Every merge to `main`** builds the site and deploys it to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)).
-- All actions are pinned to commit SHAs and kept current by [Dependabot](.github/dependabot.yml).
-- `main` is protected by a ruleset: changes need a pull request and passing checks. Secret scanning and push protection are on.
+- **Pinned and patched:** actions are pinned to commit SHAs, Python tools are locked in `uv.lock`, uv itself is pinned,
+  and [Dependabot](.github/dependabot.yml) updates all of them weekly.
+- **Protected:** rulesets on `main` require a pull request and passing checks. Secret scanning and push protection are
+  on; see [SECURITY.md](SECURITY.md) to report a vulnerability.
+- **Rule changes** are listed in the [changelog](CHANGELOG.md).
 
 ## How this was built
 

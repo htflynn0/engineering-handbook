@@ -81,15 +81,14 @@ This is where the shared core above is maintained.
 
 ### Checks
 
-Run before opening a pull request:
+Run before opening a pull request - the same checks as CI, stopping at the first failure:
 
 ```bash
-uv run --locked mkdocs build --strict   # site builds; broken links, anchors and nav fail it
-uv run --locked pytest                  # git guard hook tests
-uvx --from nodejs-wheel npx --yes markdownlint-cli2@0.24.2 "**/*.md"   # same markdownlint as CI
+scripts/check.sh
 ```
 
-The link check (lychee) runs only in CI for now.
+It builds the site (strict), runs the guardrail tests, audits the workflows (zizmor), lints Markdown and, if `lychee`
+is installed, checks links. The PR title check runs only in CI.
 Markdown style: underscores for emphasis (`_text_`), `-` for lists, a language on every code block.
 
 ### Conventions
