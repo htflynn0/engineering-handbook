@@ -5,7 +5,7 @@
 ## Baseline for every repo
 
 - Secret scanning and push protection on.
-- Dependabot alerts and security updates on; reviewed promptly - see [Handle a vulnerability alert](../playbooks/vulnerability-alert.md).
+- Dependabot alerts, malware alerts and security updates on; reviewed promptly - see [Handle a vulnerability alert](../playbooks/vulnerability-alert.md).
 - Actions and tools pinned, workflows audited with zizmor (see [CI/CD](ci-cd.md)).
 - Repo settings: Actions must be pinned to full-length commit SHAs; the default workflow token is read-only.
 - No secrets in code, config or logs.
