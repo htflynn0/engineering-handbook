@@ -6,6 +6,11 @@ Newest first. Each pull request that changes a rule adds a line under **Unreleas
 
 ## Unreleased
 
+- **New-repo playbook:** start from
+  [python-project-template](https://github.com/htflynn0/python-project-template), then do the settings by hand, with
+  click paths, the order that works (required checks after the first pull request) and how to verify from the agent
+  account. No longer a draft.
+- **Security standard:** Dependabot malware alerts are part of the baseline.
 - **Python and Testing standards are in force** ([ADR-0003](docs/architecture/adr/0003-python-toolchain.md)):
   Python latest stable minus one, Ruff (format and a curated lint rule set), mypy strict, `src/` layout, pytest with
   coverage reported but no minimum, unit tests offline with integration tests marked, and code-style rules for

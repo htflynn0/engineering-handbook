@@ -1,7 +1,9 @@
 # Python
 
-The toolchain and conventions for every Python repo. The `python-project-template` repo (in progress) will set them
-up; the reasoning is in [ADR-0003](../architecture/adr/0003-python-toolchain.md).
+The toolchain and conventions for every Python repo. The
+[python-project-template](https://github.com/htflynn0/python-project-template) repo sets them up - start new repos from
+it ([new-repo playbook](../playbooks/new-repo.md)). The reasoning is in
+[ADR-0003](../architecture/adr/0003-python-toolchain.md).
 
 ## Tooling
 
