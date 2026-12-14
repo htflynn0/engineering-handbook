@@ -26,13 +26,14 @@ git clone https://github.com/htflynn0/engineering-handbook.git
 cd engineering-handbook
 uv run mkdocs serve          # live preview at http://127.0.0.1:8000
 uv run mkdocs build --strict # the same build CI runs
+uv run pytest                # the guardrail hook tests
 ```
 
 `uv run` creates the virtual environment from `uv.lock` on first use.
 
 ## How it's checked and published
 
-- **Every pull request** runs markdown lint, a link check and `mkdocs build --strict` ([`ci.yml`](.github/workflows/ci.yml)).
+- **Every pull request** runs markdown lint, a link check, `mkdocs build --strict` and the guardrail tests ([`ci.yml`](.github/workflows/ci.yml)).
 - **Every merge to `main`** builds the site and deploys it to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)).
 - All actions are pinned to commit SHAs and kept current by [Dependabot](.github/dependabot.yml).
 - `main` is protected by a ruleset: changes need a pull request and passing checks. Secret scanning and push protection are on.
@@ -40,16 +41,21 @@ uv run mkdocs build --strict # the same build CI runs
 ## How this was built
 
 This repo is built with [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview), an AI coding agent,
-under guardrails I set and enforce. The agent writes the changes and explains them; I review and approve every one.
+under guardrails I set. The agent writes the changes and explains them; I review every one, and I'm the only one who merges.
 
 - **Rules for agents:** [`AGENTS.md`](AGENTS.md) - follow the handbook standards, use Conventional Commits,
-  never push to `main`, and land every change through a pull request I approve. [`CLAUDE.md`](CLAUDE.md) imports it.
-- **Enforced locally:** [`.claude/settings.json`](.claude/settings.json) denies destructive Git commands, and a
-  [hook](.claude/hooks/git_guard.py) blocks force-pushes, `git reset --hard`, `git clean -f`, branch deletion and
-  direct pushes to `main` - including variants that simple deny rules would miss.
-- **Enforced by GitHub:** the `main` ruleset requires a pull request and passing checks, whatever tool makes the change.
+  never commit or push to `main`, and land every change through a pull request. [`CLAUDE.md`](CLAUDE.md) imports it.
+- **Enforced by GitHub (hard limit):** the `main` ruleset requires a pull request with all checks passing, for everyone.
+  It requires no approvals, because GitHub won't let me approve my own pull requests - the control is that only I merge.
+- **Caught locally (best effort):** a [Claude Code hook](.claude/hooks/git_guard.py) checks every shell command an agent
+  runs and blocks force-pushes, pushes to `main`, discarding work, branch deletion, history rewrites, and merging or
+  writing to GitHub through `gh`. It fails closed when unsure, and [138 tests](tests/test_git_guard.py) run in CI.
+  It's a tripwire for mistakes, not a security boundary.
+- **Reviewed by other models:** the handbook was reviewed by a panel of AI agents on different models (security,
+  standards, AI-agent usability and first-time-reader views). That review found the first version of the hook could be
+  bypassed and that these docs overstated it; this section is the corrected version.
 
-See the [AI-use policy](docs/principles/ai-use-policy.md) for the full approach.
+See the [AI-use policy](docs/principles/ai-use-policy.md) for what each layer covers and the known gaps.
 
 ## Licence
 

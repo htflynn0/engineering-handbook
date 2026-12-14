@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Rules for AI coding agents working in this repo and every other repo owned by
-htflynn0. A human (htflynn0) reviews and approves every change.
+htflynn0. A human (htflynn0) reviews every change and is the only one who merges.
 
 ## Follow the handbook
 
@@ -14,19 +14,26 @@ The engineering handbook is the source of truth:
 
 ## Git workflow
 
-- **Never push to `main`.** Work on a branch named `<type>/<short-description>` (e.g. `feat/add-search`).
-- **Every change goes through a pull request** that htflynn0 approves. Never merge a pull request yourself.
+- **Never commit or push to `main`.** Create a branch named `<type>/<short-description>` (e.g. `feat/add-search`) before your first commit.
+- **Every change goes through a pull request** that htflynn0 reviews and merges. Never merge or approve a pull request yourself, and never create tags or releases.
 - **Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)**: `feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:`, `test:`, `build:`.
 - Keep pull requests small: one logical change, with a description of what, why and how it was tested.
-- **Never** force-push, run `git reset --hard` or `git clean -f`, delete branches, or rewrite published history.
-  These are blocked by `.claude/settings.json` and by the `main` branch ruleset; don't try to work around them - ask instead.
+- **Never** force-push (any branch), run `git reset --hard` or `git clean -f`, discard uncommitted work, delete branches, or rewrite history.
+  To update a branch, merge `main` into it - don't rebase pushed commits.
+
+### Guardrails
+
+- Locally, a Claude Code hook (`.claude/hooks/`) blocks these commands on a best-effort basis. On GitHub, the `main` ruleset blocks any change that doesn't arrive through a pull request with passing checks.
+- If a guardrail blocks you, **stop**: don't retry variants or look for a way round it. Tell htflynn0 the command and why you needed it.
+- Don't edit `.claude/`, `.github/workflows/`, `AGENTS.md` or `CLAUDE.md` unless the task explicitly asks for it, and call those changes out at the top of the pull request.
 
 ## Before opening a pull request
 
 Run the same checks as CI:
 
 ```bash
-uv run mkdocs build --strict
+uv run --locked mkdocs build --strict
+uv run --locked pytest
 ```
 
 Markdown lint and link checks run in CI (`.github/workflows/ci.yml`).
@@ -35,4 +42,4 @@ Markdown lint and link checks run in CI (`.github/workflows/ci.yml`).
 
 - Never commit secrets, tokens or personal data. Never paste them into prompts.
 - Pin GitHub Actions to full commit SHAs with the version in a comment.
-- Don't change repo settings, rulesets, secrets or security features - ask htflynn0.
+- Read from the GitHub API freely; never write to it. Don't change repo settings, rulesets, secrets, auth or security features - ask htflynn0.

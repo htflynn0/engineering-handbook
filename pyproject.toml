@@ -7,6 +7,15 @@ dependencies = [
     "mkdocs-material>=9.6",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
 [tool.uv]
 # This is a docs site, not an installable package.
 package = false
