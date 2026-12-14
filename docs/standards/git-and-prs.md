@@ -21,10 +21,10 @@ Common types: `feat`, `fix`, `docs`, `chore`, `ci`, `refactor`, `test`, `build`.
 - One logical change per pull request.
 - The description says **what** changed and **why**, and how it was tested.
 - All required checks pass before merge.
-- I review and approve every pull request, including those written by AI agents.
+- I review every pull request, including those written by AI agents, and I'm the only one who merges.
 - _TODO: merge strategy (squash vs. merge commit)._
 
 ## Never
 
-- Force-push to a shared branch.
-- Rewrite `main` history.
+- Force-push any branch. To update a branch, merge `main` into it.
+- Rewrite history that has been pushed.
