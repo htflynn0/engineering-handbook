@@ -24,7 +24,7 @@ if command -v lychee >/dev/null 2>&1; then
     --exclude '^https://htflynn0.github.io/engineering-handbook' \
     --exclude '^https://github.com/htflynn0/engineering-handbook/actions/' \
     --remap "^https://github.com/htflynn0/engineering-handbook/(blob|tree)/main/ file://$PWD/" \
-    './*.md' './docs/**/*.md'
+    './*.md' './docs/**/*.md' './reviews/*.md'
 else
   echo "SKIPPED: lychee isn't installed. Install it from https://github.com/lycheeverse/lychee/releases"
   echo "         (CI runs this check anyway; the PR title check also runs only in CI.)"

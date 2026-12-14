@@ -6,6 +6,8 @@ Newest first. Each pull request that changes a rule adds a line under **Unreleas
 
 ## Unreleased
 
+- **Repeatable multi-model review:** four reviewer agents and a `/handbook-review` skill; reports and a decisions log
+  in `reviews/`, which every review reads so declined findings aren't raised again.
 - **Principles:** each principle now has a "why" and "in practice"; "Leave it better" (never defined) is replaced by
   "Enforce it, then say exactly what's enforced".
 - **Standards:** Draft status shown per page with open questions instead of TODOs; new **Observability** draft;

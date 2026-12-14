@@ -45,7 +45,7 @@ jobs:
             --exclude ^https://htflynn0.github.io/engineering-handbook
             --exclude ^https://github.com/htflynn0/engineering-handbook/actions/
             --remap '^https://github.com/htflynn0/engineering-handbook/(blob|tree)/main/ file://${{ github.workspace }}/'
-            './*.md' './docs/**/*.md'
+            './*.md' './docs/**/*.md' './reviews/*.md'
           fail: true
 
   build:
