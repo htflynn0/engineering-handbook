@@ -6,6 +6,9 @@ Newest first. Each pull request that changes a rule adds a line under **Unreleas
 
 ## Unreleased
 
+- **New-repo playbook, faster settings:** a one-time account step turns on most security features for new repos; the
+  two `main` rulesets are imported from the template's `.github/rulesets/` straight after the repo is created (required
+  checks don't have to run first); `scripts/verify-settings.sh` replaces the hand-typed verification commands.
 - **New-repo playbook:** start from
   [python-project-template](https://github.com/htflynn0/python-project-template), then do the settings by hand, with
   click paths, the order that works (required checks after the first pull request) and how to verify from the agent
