@@ -87,8 +87,8 @@ Run before opening a pull request - the same checks as CI, stopping at the first
 scripts/check.sh
 ```
 
-It builds the site (strict), runs the guardrail tests, audits the workflows (zizmor), lints Markdown and, if `lychee`
-is installed, checks links. The PR title check runs only in CI.
+It builds the site (strict), lints and type-checks the guardrail hook and its tests (Ruff, mypy), runs the guardrail
+tests, audits the workflows (zizmor), lints Markdown and, if `lychee` is installed, checks links. The PR title check runs only in CI.
 Markdown style: underscores for emphasis (`_text_`), `-` for lists, a language on every code block.
 
 ### Conventions

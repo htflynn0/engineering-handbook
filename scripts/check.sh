@@ -9,6 +9,11 @@ step() { printf '\n== %s ==\n' "$1"; }
 step "Build (strict)"
 NO_MKDOCS_2_WARNING=1 uv run --locked mkdocs build --strict
 
+step "Lint and types (ruff, mypy - the hook and its tests)"
+uv run --locked ruff format --check
+uv run --locked ruff check
+uv run --locked mypy
+
 step "Guardrail tests"
 uv run --locked pytest
 

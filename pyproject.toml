@@ -10,7 +10,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "mypy>=2.4",
     "pytest>=8",
+    "ruff>=0.17",
     "zizmor==1.33.1",
 ]
 
@@ -23,3 +25,23 @@ addopts = "-q"
 package = false
 # Pins uv itself: CI (astral-sh/setup-uv) and local runs both use this version.
 required-version = "==0.13.15"
+
+# Lint and type rules from the Python standard (docs/standards/python.md), the same as python-project-template.
+[tool.ruff]
+src = [".claude/hooks", "tests"]
+# The git-guard hook runs on whatever Python the machine has, so it must stay valid Python 3.9.
+per-file-target-version = { ".claude/hooks/**" = "py39" }
+
+[tool.ruff.lint]
+extend-select = ["E", "W", "I", "B", "UP", "N", "D", "SIM", "S"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests: no docstrings required, and pytest is built on `assert`.
+"tests/**" = ["D", "S101"]
+
+[tool.mypy]
+strict = true
+files = [".claude/hooks", "tests"]
