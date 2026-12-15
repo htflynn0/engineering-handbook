@@ -86,6 +86,7 @@ confirms them on screen.
   `[tool.coverage.run]`. Replace its code and tests.
 - [ ] Rewrite `README.md` (keep a "How this was built" note) and the "This repo" section of `AGENTS.md`
   ([Documentation](../standards/docs.md#agentsmd-in-every-repo)).
+- [ ] Update `SECURITY.md`: its advisory link still points at the template, and its scope describes the template.
 - [ ] Open it as a pull request; every required check must run and pass.
 
 ## 5. Merge the first pull request (Owner)
